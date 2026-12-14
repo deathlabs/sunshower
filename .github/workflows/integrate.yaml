@@ -21,7 +21,7 @@ jobs:
       - name: Clone the repository
         uses: actions/checkout@v7.0.1
       - name: Install Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: 3.12
       - name: Install Python dependencies
@@ -46,6 +46,7 @@ jobs:
         with:
           sbom: sbom.json
           severity-cutoff: high
+          output-format: table
   sast:
     name: Static Application Security Testing
     runs-on: ubuntu-latest
