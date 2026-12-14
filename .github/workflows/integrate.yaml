@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Run Trufflehog
         id: trufflehog
         uses: trufflesecurity/trufflehog@main
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Install Python
         uses: actions/setup-python@v5
         with:
@@ -35,14 +35,14 @@ jobs:
       actions: read
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - name: Generate an SBOM
         uses: anchore/sbom-action@v0
         with:
           path: .
           output-file: sbom.json
       - name: Check for CVEs
-        uses: anchore/scan-action@v3
+        uses: anchore/scan-action@v7.4.3
         with:
           sbom: sbom.json
           severity-cutoff: high
@@ -53,6 +53,6 @@ jobs:
       image: semgrep/semgrep
     steps:
       - name: Clone the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Perform a SAST scan
         run: semgrep scan --config auto
